@@ -11,6 +11,7 @@
     --glow: #3b6ea8;
     --text: #e8eef6;
     --muted: #8fa3bb;
+    --accent: #9cc4f0;
     --doc-w: 220px;
     --doc-h: 311px;
   }
@@ -20,7 +21,7 @@
     background: radial-gradient(ellipse at 50% 85%, rgba(59,110,168,.28), transparent 55%),
                 linear-gradient(var(--bg-top), var(--bg-bottom));
     color: var(--text);
-    font-family: Georgia, "Times New Roman", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    font-family: Georgia, "Times New Roman", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -33,6 +34,35 @@
     font-size: 15px;
     letter-spacing: .04em;
   }
+
+  /* Language switch */
+  .lang {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 5;
+    display: flex;
+    padding: 3px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.14);
+    backdrop-filter: blur(6px);
+  }
+  .lang button {
+    font: inherit;
+    font-size: 14px;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    border-radius: 999px;
+    padding: 5px 14px;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+  }
+  .lang button:hover { color: var(--text); }
+  .lang button[aria-pressed="true"] { background: var(--accent); color: #0e1a2b; }
+  .lang button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
   main {
     flex: 1;
     display: flex;
@@ -57,7 +87,7 @@
     align-items: center;
     -webkit-tap-highlight-color: transparent;
   }
-  .item:focus-visible { outline: 2px solid #9cc4f0; outline-offset: 8px; border-radius: 6px; }
+  .item:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; border-radius: 6px; }
 
   .scene {
     width: 100%;
@@ -111,7 +141,7 @@
     letter-spacing: .02em;
     transition: color .2s;
   }
-  .item:hover .caption, .item:focus-visible .caption { color: #9cc4f0; }
+  .item:hover .caption, .item:focus-visible .caption { color: var(--accent); }
   .item:hover .doc, .item:focus-visible .doc { animation-play-state: paused; }
 
   @keyframes spin   { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
@@ -141,7 +171,7 @@
     border-bottom: 1px solid rgba(255,255,255,.1);
   }
   .bar h2 { margin: 0; font-size: 17px; font-weight: normal; flex: 1; }
-  .bar a { color: #9cc4f0; font-size: 14px; text-decoration: none; }
+  .bar a { color: var(--accent); font-size: 14px; text-decoration: none; }
   .bar a:hover { text-decoration: underline; }
   .bar button {
     font: inherit; font-size: 14px;
@@ -152,13 +182,14 @@
     cursor: pointer;
   }
   .bar button:hover { background: rgba(255,255,255,.2); }
-  .bar a:focus-visible, .bar button:focus-visible { outline: 2px solid #9cc4f0; outline-offset: 2px; }
+  .bar a:focus-visible, .bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   dialog iframe { flex: 1; width: 100%; border: 0; background: #fff; }
 
   @media (max-width: 640px) {
     .item { width: 240px; }
     .scene { height: 360px; }
     :root { --doc-w: 190px; --doc-h: 269px; }
+    header { padding-top: 58px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .doc, .float, .shadow { animation: none; }
@@ -168,73 +199,162 @@
 </head>
 <body>
 
-<header>Click a document to read it.</header>
+<div class="lang" role="group" aria-label="Language / 言語">
+  <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+  <button type="button" data-lang="en" aria-pressed="false">English</button>
+</div>
+
+<header id="hint"></header>
 
 <main>
-  <button class="item" data-pdf="pdfs/supplementary-material-2.pdf" data-title="Supplementary Material 2." style="--delay:0s">
+  <button class="item" data-n="2" style="--delay:0s">
     <div class="scene">
       <div class="shadow"></div>
       <div class="float"><div class="doc">
-        <div class="face front" style="--img:url(thumbs/sm2.png)"></div>
-        <div class="face back"  style="--img:url(thumbs/sm2.png)"></div>
+        <div class="face front"></div>
+        <div class="face back"></div>
       </div></div>
     </div>
-    <span class="caption">Supplementary Material 2.</span>
+    <span class="caption"></span>
   </button>
 
-  <button class="item" data-pdf="pdfs/supplementary-material-3.pdf" data-title="Supplementary Material 3." style="--delay:-2s">
+  <button class="item" data-n="3" style="--delay:-2s">
     <div class="scene">
       <div class="shadow"></div>
       <div class="float"><div class="doc">
-        <div class="face front" style="--img:url(thumbs/sm3.png)"></div>
-        <div class="face back"  style="--img:url(thumbs/sm3.png)"></div>
+        <div class="face front"></div>
+        <div class="face back"></div>
       </div></div>
     </div>
-    <span class="caption">Supplementary Material 3.</span>
+    <span class="caption"></span>
   </button>
 
-  <button class="item" data-pdf="pdfs/supplementary-material-4.pdf" data-title="Supplementary Material 4." style="--delay:-4s">
+  <button class="item" data-n="4" style="--delay:-4s">
     <div class="scene">
       <div class="shadow"></div>
       <div class="float"><div class="doc">
-        <div class="face front" style="--img:url(thumbs/sm4.png)"></div>
-        <div class="face back"  style="--img:url(thumbs/sm4.png)"></div>
+        <div class="face front"></div>
+        <div class="face back"></div>
       </div></div>
     </div>
-    <span class="caption">Supplementary Material 4.</span>
+    <span class="caption"></span>
   </button>
 </main>
 
 <dialog id="viewer" aria-labelledby="viewer-title">
   <div class="bar">
     <h2 id="viewer-title"></h2>
-    <a id="viewer-link" target="_blank" rel="noopener">Open in new tab</a>
-    <button id="viewer-close" type="button">Close</button>
+    <a id="viewer-link" target="_blank" rel="noopener"></a>
+    <button id="viewer-close" type="button"></button>
   </div>
-  <iframe id="viewer-frame" title="PDF viewer"></iframe>
+  <iframe id="viewer-frame"></iframe>
 </dialog>
 
 <script>
-  const dlg = document.getElementById('viewer');
+  // ---- Text and file paths for each language ----
+  // English PDFs/thumbnails keep their existing names; Japanese ones use a "-ja" suffix.
+  const I18N = {
+    en: {
+      htmlLang: 'en',
+      pageTitle: 'Supplementary Materials',
+      hint: 'Click a document to read it.',
+      caption: n => 'Supplementary Material ' + n + '.',
+      open: 'Open in new tab',
+      close: 'Close',
+      frameTitle: 'PDF viewer',
+      pdf:   n => 'pdfs/supplementary-material-' + n + '.pdf',
+      thumb: n => 'thumbs/sm' + n + '.png'
+    },
+    ja: {
+      htmlLang: 'ja',
+      pageTitle: '添付資料',
+      hint: '資料をクリックすると閲覧できます。',
+      caption: n => '添付資料' + n,
+      open: '新しいタブで開く',
+      close: '閉じる',
+      frameTitle: 'PDFビューア',
+      pdf:   n => 'pdfs/supplementary-material-' + n + '-ja.pdf',
+      thumb: n => 'thumbs/sm' + n + '-ja.png'
+    }
+  };
+
+  const dlg   = document.getElementById('viewer');
   const frame = document.getElementById('viewer-frame');
   const title = document.getElementById('viewer-title');
-  const link = document.getElementById('viewer-link');
+  const link  = document.getElementById('viewer-link');
+  const items = document.querySelectorAll('.item');
+  let lang = 'en';
+  let openN = null;   // number of the document currently shown in the viewer
 
-  document.querySelectorAll('.item').forEach(btn => {
+  // ---- Initial language: URL hash > saved choice > browser language ----
+  function detectLang() {
+    const h = location.hash.replace('#', '');
+    if (I18N[h]) return h;
+    try {
+      const s = localStorage.getItem('suppl-lang');
+      if (I18N[s]) return s;
+    } catch (e) {}
+    return (navigator.language || '').toLowerCase().startsWith('ja') ? 'ja' : 'en';
+  }
+
+  function showInViewer(n) {
+    const t = I18N[lang];
+    title.textContent = t.caption(n);
+    link.href = t.pdf(n);
+    frame.src = t.pdf(n) + '#view=FitH';
+  }
+
+  function applyLang(next, opts) {
+    lang = next;
+    const t = I18N[lang];
+    document.documentElement.lang = t.htmlLang;
+    document.title = t.pageTitle;
+    document.getElementById('hint').textContent = t.hint;
+    items.forEach(btn => {
+      const n = btn.dataset.n;
+      const img = 'url(' + t.thumb(n) + ')';
+      btn.querySelectorAll('.face').forEach(f => f.style.setProperty('--img', img));
+      btn.querySelector('.caption').textContent = t.caption(n);
+    });
+    link.textContent = t.open;
+    document.getElementById('viewer-close').textContent = t.close;
+    frame.title = t.frameTitle;
+    document.querySelectorAll('.lang button').forEach(b =>
+      b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+
+    // If a document is open, switch it to the new language in place.
+    if (dlg.open && openN) showInViewer(openN);
+
+    if (opts && opts.save) {
+      try { localStorage.setItem('suppl-lang', lang); } catch (e) {}
+      // Only a plain #name hash is used so the link can be shared.
+      history.replaceState(null, '', '#' + lang);
+    }
+  }
+
+  document.querySelectorAll('.lang button').forEach(b =>
+    b.addEventListener('click', () => applyLang(b.dataset.lang, { save: true })));
+  window.addEventListener('hashchange', () => {
+    const h = location.hash.replace('#', '');
+    if (I18N[h] && h !== lang) applyLang(h);
+  });
+
+  // ---- Viewer ----
+  items.forEach(btn => {
     btn.addEventListener('click', () => {
-      const pdf = btn.dataset.pdf;
-      title.textContent = btn.dataset.title;
-      link.href = pdf;
-      frame.src = pdf + '#view=FitH';
+      openN = btn.dataset.n;
+      showInViewer(openN);
       dlg.showModal();
     });
   });
 
   function closeViewer() { dlg.close(); }
-  dlg.addEventListener('close', () => { frame.src = 'about:blank'; });
+  dlg.addEventListener('close', () => { openN = null; frame.src = 'about:blank'; });
   document.getElementById('viewer-close').addEventListener('click', closeViewer);
   // Click on the dark backdrop closes the viewer
   dlg.addEventListener('click', e => { if (e.target === dlg) closeViewer(); });
+
+  applyLang(detectLang());
 </script>
 </body>
 </html>
